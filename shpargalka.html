@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8"><title>Data Mining — формулалар шпаргалкасы</title>
+<style>
+@page { size: A4; margin: 6mm; }
+* { box-sizing: border-box; }
+body { font-family: "Helvetica Neue", Arial, sans-serif; font-size: 9.4pt; line-height: 1.22; margin: 0; color: #111; }
+h1 { font-size: 10pt; margin: 0 0 2px; text-align: center; }
+.cols { column-count: 3; column-gap: 7px; column-rule: 0.5px solid #bbb; }
+.b { break-inside: avoid; margin-bottom: 3px; border: 0.5px solid #c9d6e8; border-radius: 3px; padding: 2px 4px; }
+.b h2 { font-size: 10.2pt; margin: 0 0 1px; color: #fff; background: #2f5d94; padding: 0 3px; border-radius: 2px; }
+.f { font-family: "Menlo", "Courier New", monospace; font-size: 8.9pt; background: #f1f5fb; padding: 0 2px; }
+p { margin: 1px 0; }
+b { color: #1d3f6e; }
+.t { color: #555; }
+</style></head><body>
+<h1>DATA MINING — формулалар мен терминдер шпаргалкасы</h1>
+<div class="cols">
+
+<div class="b"><h2>Сипаттамалық статистика</h2>
+<p><b>Орташа:</b> <span class="f">x̄ = Σxᵢ / n</span></p>
+<p><b>Медиана</b> — реттелген қатардың ортасы; <b>Мода</b> — ең жиі мән</p>
+<p><b>Дисперсия:</b> <span class="f">s² = Σ(xᵢ−x̄)² / (n−1)</span></p>
+<p><b>Стандарттық ауытқу:</b> <span class="f">s = √s²</span></p>
+<p><b>CV</b> = s/x̄·100% &nbsp; <b>Z-score:</b> <span class="f">z = (x−μ)/σ</span></p>
+<p><b>Min-Max:</b> <span class="f">x' = (x−min)/(max−min)</span></p>
+<p class="t">Мысал 2,4,4,5,10: x̄=5, Me=4, Mo=4, s²=9, s=3</p></div>
+
+<div class="b"><h2>IQR және шектен тыс мәндер</h2>
+<p><span class="f">IQR = Q3 − Q1</span></p>
+<p>Шектер: <span class="f">Q1 − 1.5·IQR</span> ; <span class="f">Q3 + 1.5·IQR</span></p>
+<p class="t">Шектен тыс → outlier (Boxplot мұрттарынан тыс)</p></div>
+
+<div class="b"><h2>Корреляция</h2>
+<p><b>Пирсон:</b> <span class="f">r = Σ(x−x̄)(y−ȳ) / √[Σ(x−x̄)²·Σ(y−ȳ)²]</span> = cov/(σx·σy)</p>
+<p><b>Спирмен:</b> <span class="f">ρ = 1 − 6Σd² / (n(n²−1))</span>, d — ранг айырмасы</p>
+<p><b>Кендалл:</b> <span class="f">τ = (C − D) / (n(n−1)/2)</span>, C — келісімді, D — келіспейтін жұптар</p>
+<p><b>Маңыздылық:</b> <span class="f">t = r√(n−2) / √(1−r²)</span></p>
+<p class="t">|r|: &lt;0.3 әлсіз, 0.3–0.7 орташа, &gt;0.7 күшті. Корреляция ≠ себеп</p></div>
+
+<div class="b"><h2>Регрессия және OLS</h2>
+<p><span class="f">y = β₀ + β₁x₁ + … + βₖxₖ + ε</span></p>
+<p><b>OLS:</b> <span class="f">Σ(y−ŷ)² → min</span></p>
+<p><span class="f">β₁ = cov(x,y)/var(x)</span>, <span class="f">β₀ = ȳ − β₁x̄</span></p>
+<p><b>Матрица:</b> <span class="f">β = (XᵀX)⁻¹Xᵀy</span></p>
+<p><b>VIF</b> = <span class="f">1/(1−Rⱼ²)</span> &gt; 10 → мультиколлинеарлық</p></div>
+
+<div class="b"><h2>Регрессия метрикалары</h2>
+<p><span class="f">MAE = (1/n)Σ|y−ŷ|</span></p>
+<p><span class="f">MSE = (1/n)Σ(y−ŷ)²</span>, <span class="f">RMSE = √MSE</span></p>
+<p><span class="f">MAPE = (100%/n)Σ|(y−ŷ)/y|</span></p>
+<p><span class="f">R² = 1 − SS_res/SS_tot</span></p>
+<p><span class="f">Adj R² = 1 − (1−R²)(n−1)/(n−k−1)</span></p>
+<p class="t">R² ↑ жақсы; MAE, RMSE ↓ жақсы</p></div>
+
+<div class="b"><h2>Классификация метрикалары</h2>
+<p><span class="f">Accuracy = (TP+TN)/барлығы</span></p>
+<p><span class="f">Precision = TP/(TP+FP)</span> — «оң» дегеннің қаншасы дұрыс</p>
+<p><span class="f">Recall = TP/(TP+FN)</span> — шын оңдардың қаншасын таптық</p>
+<p><span class="f">F1 = 2PR/(P+R)</span> &nbsp; <span class="f">FPR = FP/(FP+TN)</span></p>
+<p><b>ROC</b>: TPR vs FPR; <b>AUC</b>: 0.5 кездейсоқ, 1 мінсіз</p></div>
+
+<div class="b"><h2>ANOVA</h2>
+<p><span class="f">SS_B = Σnⱼ(x̄ⱼ−x̄)²</span>, <span class="f">df_B = k−1</span></p>
+<p><span class="f">SS_W = ΣΣ(xᵢⱼ−x̄ⱼ)²</span>, <span class="f">df_W = N−k</span></p>
+<p><span class="f">SS_T = SS_B + SS_W</span>; <span class="f">MS = SS/df</span></p>
+<p><b>F</b> = <span class="f">MS_B / MS_W</span> &nbsp; <b>η²</b> = <span class="f">SS_B / SS_T</span></p>
+<p class="t">p&lt;0.05 → топтар әртүрлі; η²: .01 кіші, .06 орташа, .14 үлкен. H₀: μ₁=μ₂=…=μₖ</p></div>
+
+<div class="b"><h2>Кластерлеу</h2>
+<p><b>K-means (WCSS):</b> <span class="f">J = Σₖ Σ ‖x − μₖ‖² → min</span></p>
+<p><b>Silhouette:</b> <span class="f">s = (b − a) / max(a, b)</span>, −1..1</p>
+<p class="t">a — өз кластеріне орт. қашықтық, b — көрші кластерге</p>
+<p><b>Евклид:</b> <span class="f">√Σ(xᵢ−yᵢ)²</span> &nbsp; <b>Манхэттен:</b> <span class="f">Σ|xᵢ−yᵢ|</span></p>
+<p><b>Минковский:</b> <span class="f">(Σ|xᵢ−yᵢ|ᵖ)^(1/p)</span></p>
+<p><b>Косинус:</b> <span class="f">x·y / (‖x‖‖y‖)</span> &nbsp; <b>Жаккар:</b> <span class="f">|A∩B|/|A∪B|</span></p>
+<p><b>DBSCAN:</b> ядро — ε-радиуста ≥ MinPts нүкте</p></div>
+
+<div class="b"><h2>Ассоциациялық ережелер A → B</h2>
+<p><span class="f">Support = P(A∪B) = n(A,B)/N</span></p>
+<p><span class="f">Confidence = Supp(A∪B)/Supp(A) = P(B|A)</span></p>
+<p><span class="f">Lift = Conf(A→B)/Supp(B)</span></p>
+<p class="t">Lift &gt;1 оң байланыс, =1 тәуелсіз, &lt;1 теріс</p></div>
+
+<div class="b"><h2>PCA және факторлық талдау</h2>
+<p><b>Ковариация:</b> <span class="f">Σ = XᵀX/(n−1)</span> (стандарттаудан кейін)</p>
+<p><b>Меншікті:</b> <span class="f">Σv = λv</span> (v — бағыт, λ — дисперсия)</p>
+<p><b>EVR:</b> <span class="f">λᵢ / Σλ</span>; <b>Score:</b> <span class="f">Z = X·Vₖ</span></p>
+<p><b>Кайзер:</b> λ &gt; 1; <b>KMO</b> ≥ 0.6; <b>Бартлетт</b> p &lt; 0.05</p>
+<p><b>Жүктеме</b> |l| ≥ 0.4 маңызды; <b>communality</b> h² = Σl²</p></div>
+
+<div class="b"><h2>Уақыттық қатарлар</h2>
+<p><b>ACF:</b> <span class="f">ρₖ = Corr(yₜ, yₜ₋ₖ)</span>; PACF — таза (тікелей) байланыс</p>
+<p><b>ARIMA(p,d,q):</b> PACF → p, ACF → q, айырмалар саны → d</p>
+<p><b>AR(p):</b> <span class="f">yₜ = c + Σφᵢyₜ₋ᵢ + εₜ</span></p>
+<p><b>MA(q):</b> <span class="f">yₜ = μ + εₜ + Σθⱼεₜ₋ⱼ</span></p>
+<p><b>Айырма:</b> <span class="f">∇yₜ = yₜ − yₜ₋₁</span>; маусымдық <span class="f">yₜ − yₜ₋ₘ</span></p>
+<p><b>SARIMA</b>(p,d,q)(P,D,Q)ₘ, m=12 ай, 7 күн, 4 тоқсан</p>
+<p><b>SMA:</b> <span class="f">ŷₜ₊₁ = (yₜ+…+yₜ₋ₖ₊₁)/k</span></p>
+<p><b>SES:</b> <span class="f">ŷₜ₊₁ = α·yₜ + (1−α)·ŷₜ</span></p>
+<p><b>Аддитивті:</b> <span class="f">y = T + S + R</span>; <b>мультипл.:</b> <span class="f">y = T·S·R</span></p>
+<p class="t">ADF: p&lt;0.05 → стационар. Ljung-Box: қалдықтар ақ шу</p></div>
+
+<div class="b"><h2>Gradient Boosting / XGBoost</h2>
+<p><span class="f">F₀ = const</span>; <span class="f">rᵢ = −∂L/∂F(xᵢ)</span> (MSE үшін = y − F)</p>
+<p><span class="f">Fₘ(x) = Fₘ₋₁(x) + η·hₘ(x)</span></p>
+<p><b>XGBoost:</b> <span class="f">Obj = ΣL(y,ŷ) + Σ(γT + ½λΣw²)</span></p>
+<p class="t">η — learning rate, T — жапырақтар, w — салмақтар, γ — бөлу айыппұлы</p></div>
+
+<div class="b"><h2>Мәтін: TF-IDF</h2>
+<p><span class="f">TF(t,d) = n(t,d) / |d|</span></p>
+<p><span class="f">IDF(t) = log(N / df(t))</span></p>
+<p><span class="f">TF-IDF = TF × IDF</span></p>
+<p class="t">LDA тақырыптары: Coherence ↑, Perplexity ↓</p></div>
+
+<div class="b"><h2>Графтар</h2>
+<p><b>Degree:</b> <span class="f">C_D = deg(v)/(n−1)</span></p>
+<p><b>Closeness:</b> <span class="f">C_C = (n−1)/Σd(v,u)</span></p>
+<p><b>Betweenness:</b> <span class="f">C_B = Σ σₛₜ(v)/σₛₜ</span></p>
+<p><b>PageRank:</b> <span class="f">PR(v) = (1−d)/N + d·Σ PR(u)/L(u)</span>, d=0.85</p>
+<p><b>Louvain:</b> модулярлық Q → max (Q&gt;0.3 жақсы)</p></div>
+
+<div class="b"><h2>Түсіндіру және белгісіздік</h2>
+<p><b>SHAP:</b> <span class="f">f(x) = E[f(x)] + Σφᵢ</span></p>
+<p><span class="f">φᵢ = Σ |S|!(n−|S|−1)!/n! · [f(S∪i) − f(S)]</span></p>
+<p><b>Конформдық:</b> <span class="f">sᵢ = |yᵢ − ŷᵢ|</span>, q = (1−α) квантиль → <span class="f">[ŷ − q, ŷ + q]</span>, P(y∈аралық) ≥ 1−α</p>
+<p><b>Brier:</b> <span class="f">(1/n)Σ(p − y)²</span> ↓ жақсы</p>
+<p><b>Coverage</b> = аралыққа түскендер үлесі ≈ 1−α; <b>ен</b> ↓</p></div>
+
+<div class="b"><h2>Дрейф детекторлары</h2>
+<p><b>ADWIN:</b> |μ₀ − μ₁| &gt; ε → дрейф (екі терезе)</p>
+<p><b>Page-Hinkley:</b> <span class="f">mₜ = Σ(xᵢ − x̄ − δ)</span>, <span class="f">PH = mₜ − min m</span> &gt; λ → дрейф</p></div>
+
+<div class="b"><h2>Негізгі терминдер</h2>
+<p><b>Supervised</b> — мұғаліммен (жауаптар бар); <b>Unsupervised</b> — мұғалімсіз</p>
+<p><b>Overfitting</b> — жаттап алу (train ✓, test ✗); <b>Underfitting</b> — екеуінде де ✗</p>
+<p><b>Data leakage</b> — оқытуға тест ақпаратының ағуы</p>
+<p><b>OOF</b> — модель көрмеген фолдқа болжам (Stacking)</p>
+<p><b>Bagging</b> — параллель (дисперсия ↓); <b>Boosting</b> — тізбекті (bias ↓)</p>
+<p><b>Стационарлық</b> — орташа, дисперсия уақытқа тәуелсіз</p>
+<p><b>Лаг</b> — қанша қадам артқа; <b>Маусымдылық</b> — тұрақты кезеңді қайталану</p>
+<p><b>Data drift</b> — P(X) өзгерді; <b>Concept drift</b> — P(y|X) өзгерді</p>
+<p><b>Алеаторлық</b> — шу (азаймайды); <b>эпистемикалық</b> — білім жетіспеуі (дерек ↑ → азаяды)</p>
+<p><b>CI</b> — орташа үшін (тар); <b>PI</b> — жаңа бақылау үшін (кең)</p>
+<p><b>Мультиколлинеарлық</b> — X-тер өзара тығыз байланысты</p>
+<p><b>Гетероскедастикалық</b> — қалдықтар дисперсиясы тұрақсыз («воронка»)</p>
+<p><b>p-value &lt; 0.05</b> — нәтиже статистикалық маңызды</p>
+<p><b>LDA ≠ LDA:</b> Linear Discriminant (өлшем ↓) vs Latent Dirichlet (тақырыптар)</p></div>
+
+</div></body></html>
